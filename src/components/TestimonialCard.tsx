@@ -12,39 +12,39 @@ interface TestimonialCardProps {
 const TestimonialCard = ({ name, role, content, rating, index }: TestimonialCardProps) => {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, scale: 0.95, y: 20 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300"
+      transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
+      className="bg-white p-8 rounded-2xl shadow-soft hover:shadow-2xl transition-all duration-300 border border-black/5 flex flex-col h-full group"
     >
-      <div className="flex items-center justify-between mb-6">
-        <Quote className="h-10 w-10 text-[#F59E0B] opacity-50" />
+      <div className="flex items-center justify-between mb-8">
+        <Quote className="h-10 w-10 text-accent-500/30 group-hover:text-accent-500 transition-colors duration-300" />
         <div className="flex space-x-1">
           {[...Array(5)].map((_, i) => (
             <Star
               key={i}
-              className={`h-5 w-5 ${
-                i < rating ? 'text-[#F59E0B] fill-[#F59E0B]' : 'text-gray-300'
+              className={`h-4 w-4 ${
+                i < rating ? 'text-accent-500 fill-accent-500' : 'text-gray-200'
               }`}
             />
           ))}
         </div>
       </div>
 
-      <p className="text-gray-700 mb-6 leading-relaxed italic">
+      <p className="text-gray-700 mb-8 leading-relaxed italic flex-grow text-lg">
         "{content}"
       </p>
 
-      <div className="flex items-center space-x-4">
-        <div className="w-12 h-12 bg-[#0B1F3A] rounded-full flex items-center justify-center">
-          <span className="text-white font-bold text-lg">
+      <div className="flex items-center space-x-4 pt-6 border-t border-gray-100">
+        <div className="w-14 h-14 bg-gradient-to-br from-brand-900 to-brand-700 rounded-full flex items-center justify-center shadow-md">
+          <span className="text-white font-bold text-xl">
             {name.charAt(0)}
           </span>
         </div>
         <div>
-          <h4 className="font-semibold text-[#0B1F3A]">{name}</h4>
-          <p className="text-sm text-gray-500">{role}</p>
+          <h4 className="font-bold text-brand-900">{name}</h4>
+          <p className="text-sm text-accent-600 font-medium">{role}</p>
         </div>
       </div>
     </motion.div>

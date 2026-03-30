@@ -1,11 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Building2 } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Container from './Container';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -18,14 +28,18 @@ const Navbar = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#0B1F3A] shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <Link to="/" className="flex items-center space-x-2 group">
-            <Building2 className="h-8 w-8 text-[#F59E0B] group-hover:scale-110 transition-transform" />
-            <span className="text-2xl font-bold text-white">
-              KVR <span className="text-[#F59E0B]">Constructions</span>
-            </span>
+    <nav
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-brand-900/90 backdrop-blur-md shadow-glass py-2' : 'bg-transparent py-4'
+        }`}
+    >
+      <Container>
+        <div className="flex justify-between items-center h-16">
+          <Link to="/" className="flex items-center group">
+            <img
+              src="/logo.png"
+              alt="KVR Logo"
+              className="h-[40px] md:h-[45px] lg:h-[50px] w-auto object-contain opacity-90 group-hover:opacity-100 transition-all duration-300"
+            />
           </Link>
 
           <div className="hidden md:flex space-x-8">
@@ -33,15 +47,13 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-base font-medium transition-colors relative group ${
-                  isActive(link.path) ? 'text-[#F59E0B]' : 'text-gray-300 hover:text-white'
-                }`}
+                className={`text-sm font-semibold tracking-wide transition-colors relative group ${isActive(link.path) ? 'text-accent-500' : 'text-gray-200 hover:text-white'
+                  }`}
               >
                 {link.name}
                 <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-[#F59E0B] transition-all ${
-                    isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-accent-500 transition-all duration-300 ${isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
                 />
               </Link>
             ))}
@@ -49,12 +61,12 @@ const Navbar = () => {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white hover:text-[#F59E0B] transition-colors"
+            className="md:hidden text-white hover:text-accent-500 transition-colors"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
-      </div>
+      </Container>
 
       <AnimatePresence>
         {isOpen && (
@@ -62,19 +74,18 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#0B1F3A] border-t border-gray-700"
+            className="md:hidden bg-brand-900/95 backdrop-blur-xl border-t border-white/10"
           >
-            <div className="px-4 py-4 space-y-3">
+            <div className="px-4 py-4 space-y-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsOpen(false)}
-                  className={`block px-4 py-2 rounded-lg text-base font-medium transition-colors ${
-                    isActive(link.path)
-                      ? 'bg-[#F59E0B] text-white'
-                      : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 ${isActive(link.path)
+                    ? 'bg-accent-500 text-white shadow-glow'
+                    : 'text-gray-300 hover:bg-white/10 hover:text-white'
+                    }`}
                 >
                   {link.name}
                 </Link>

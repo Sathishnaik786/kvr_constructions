@@ -5,6 +5,8 @@ import About from '../pages/About';
 import Services from '../pages/Services';
 import Projects from '../pages/Projects';
 import Contact from '../pages/Contact';
+import News from '../pages/News';
+import Careers from '../pages/Careers';
 
 const AppRoutes = () => {
   return (
@@ -15,6 +17,8 @@ const AppRoutes = () => {
         <Route path="/services" element={<Services />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/careers" element={<Careers />} />
       </Routes>
     </AnimatePresence>
   );

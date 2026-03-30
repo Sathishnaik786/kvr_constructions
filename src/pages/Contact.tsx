@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle, MessageSquare } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import SectionWrapper from '../components/SectionWrapper';
+import PageHero from '../components/hero/PageHero';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -52,221 +54,220 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: MapPin,
-      title: 'Visit Us',
-      details: '123 Construction Ave, Building District, City 12345',
+      title: 'Headquarters',
+      details: 'Unit No:709, 7th Floor, Asian Sun City, B Block Forest Dept.Colony, Kondapur, Near AMB Mall Hyderabad, Telangana, 500084, India',
     },
     {
       icon: Phone,
-      title: 'Call Us',
-      details: '+1 (555) 123-4567',
+      title: 'Direct Line',
+      details: '+1 (800) 555-BUILD',
     },
     {
       icon: Mail,
       title: 'Email Us',
-      details: 'info@kvrconstructions.com',
+      details: 'projects@kvrconstructions.com',
     },
   ];
 
   const projectTypes = [
     'Residential Construction',
     'Commercial Construction',
-    'Renovation',
-    'Custom Home',
-    'Other',
+    'High-end Renovation',
+    'Custom Luxury Home',
+    'Architectural Consultation',
   ];
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-20 bg-[#0B1F3A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">Contact Us</h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Get in touch with us to discuss your construction project
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        title="Let's Build Together"
+        subtitle="We are ready to bring your vision to life. Reach out to our expert team to discuss your next big venture."
+        backgroundImage="https://images.pexels.com/photos/323772/pexels-photo-323772.jpeg"
+      />
 
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-            {contactInfo.map((info, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-2xl transition-shadow duration-300"
-              >
-                <div className="inline-flex p-4 bg-[#F59E0B] bg-opacity-10 rounded-full mb-4">
-                  <info.icon className="h-8 w-8 text-[#F59E0B]" />
-                </div>
-                <h3 className="text-xl font-bold text-[#0B1F3A] mb-2">{info.title}</h3>
-                <p className="text-gray-600">{info.details}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <SectionWrapper bgWhite={false}>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+          {contactInfo.map((info, index) => (
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white p-8 md:p-12 rounded-lg shadow-xl"
+              transition={{ delay: index * 0.1, duration: 0.6 }}
+              className="bg-white p-10 rounded-2xl shadow-soft hover:shadow-2xl transition-all duration-300 group border border-black/5"
             >
-              <div className="flex items-center space-x-3 mb-6">
-                <MessageSquare className="h-8 w-8 text-[#F59E0B]" />
-                <h2 className="text-3xl font-bold text-[#0B1F3A]">Send us a Message</h2>
+              <div className="inline-flex p-4 bg-accent-500/10 rounded-xl mb-6 group-hover:bg-accent-500 transition-colors duration-300">
+                <info.icon className="h-8 w-8 text-accent-600 group-hover:text-white transition-colors duration-300" />
+              </div>
+              <h3 className="text-xl font-bold text-brand-900 mb-3">{info.title}</h3>
+              <p className="text-gray-600 font-medium">{info.details}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-start relative">
+          {/* Ambient Glow for Glassmorphism */}
+          <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl -z-10 transform -translate-y-1/2" />
+          
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="bg-white/60 backdrop-blur-xl p-6 sm:p-8 md:p-14 rounded-3xl shadow-xl border border-white/50 relative overflow-hidden"
+          >
+            {/* Form Background Accent */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-accent-500/10 rounded-bl-full -z-10 pointer-events-none" />
+
+            <div className="flex items-center space-x-3 sm:space-x-4 mb-8 sm:mb-10">
+              <div className="p-2 sm:p-3 bg-white/80 rounded-lg shadow-sm">
+                <MessageSquare className="h-6 w-6 sm:h-8 sm:w-8 text-brand-900" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-900 tracking-tight">Send a Request</h2>
+            </div>
+
+            {success && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mb-8 p-6 bg-green-50/50 border border-green-200 rounded-xl flex items-center space-x-4 text-green-800 shadow-sm"
+              >
+                <div className="p-2 bg-green-100 rounded-full shrink-0">
+                  <CheckCircle className="h-6 w-6 text-green-600" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-green-900">Request Sent Successfully!</h4>
+                  <p className="text-sm">Our team will get back to you within 24 hours.</p>
+                </div>
+              </motion.div>
+            )}
+
+            {error && (
+              <div className="mb-8 p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 flex items-center shadow-sm">
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-8">
+              {/* Floating Label Input Group */}
+              <div className="relative group">
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 placeholder-transparent focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
+                  placeholder="Your Name"
+                />
+                <label 
+                  htmlFor="name" 
+                  className="absolute left-5 top-4 text-gray-500 text-base font-medium transition-all duration-300 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-accent-600 peer-valid:-top-2.5 peer-valid:text-xs peer-valid:bg-white peer-valid:px-2"
+                >
+                  Your Full Name
+                </label>
               </div>
 
-              {success && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 p-4 bg-green-100 border border-green-400 rounded-lg flex items-center space-x-2 text-green-800"
+              <div className="relative group">
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 placeholder-transparent focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
+                  placeholder="Phone Number"
+                />
+                <label 
+                  htmlFor="phone" 
+                  className="absolute left-5 top-4 text-gray-500 text-base font-medium transition-all duration-300 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-accent-600 peer-valid:-top-2.5 peer-valid:text-xs peer-valid:bg-white peer-valid:px-2"
                 >
-                  <CheckCircle className="h-5 w-5" />
-                  <span>Thank you! We'll get back to you soon.</span>
-                </motion.div>
-              )}
+                  Phone Number
+                </label>
+              </div>
 
-              {error && (
-                <div className="mb-6 p-4 bg-red-100 border border-red-400 rounded-lg text-red-800">
-                  {error}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B] focus:ring-opacity-50 outline-none transition-all"
-                    placeholder="John Doe"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    required
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B] focus:ring-opacity-50 outline-none transition-all"
-                    placeholder="+1 (555) 123-4567"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="project_type" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Project Type
-                  </label>
-                  <select
-                    id="project_type"
-                    name="project_type"
-                    value={formData.project_type}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B] focus:ring-opacity-50 outline-none transition-all"
-                  >
-                    <option value="">Select a project type</option>
-                    {projectTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Your Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B] focus:ring-opacity-50 outline-none transition-all resize-none"
-                    placeholder="Tell us about your project..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-[#F59E0B] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#D97706] transition-all duration-300 shadow-lg hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+              <div className="relative group">
+                <select
+                  id="project_type"
+                  name="project_type"
+                  value={formData.project_type}
+                  onChange={handleChange}
+                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 appearance-none focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
                 >
-                  {loading ? (
-                    <span>Sending...</span>
-                  ) : (
-                    <>
-                      <span>Send Message</span>
-                      <Send className="h-5 w-5" />
-                    </>
-                  )}
-                </button>
-              </form>
-            </motion.div>
+                  <option value="" disabled className="text-gray-400">Select Project Type</option>
+                  {projectTypes.map((type) => (
+                    <option key={type} value={type} className="text-gray-800">
+                      {type}
+                    </option>
+                  ))}
+                </select>
+                {/* Custom arrow for select */}
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-gray-500">
+                  <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                </div>
+              </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="h-full min-h-[600px] rounded-lg overflow-hidden shadow-xl"
-            >
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2412648750455!2d-73.98784368459395!3d40.74844097932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1647887654321!5m2!1sen!2sus"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                title="KVR Constructions Location"
-              />
-            </motion.div>
-          </div>
+              <div className="relative group">
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 placeholder-transparent resize-none focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
+                  placeholder="Tell us about your project..."
+                />
+                <label 
+                  htmlFor="message" 
+                  className="absolute left-5 top-4 text-gray-500 text-base font-medium transition-all duration-300 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-accent-600 peer-valid:-top-2.5 peer-valid:text-xs peer-valid:bg-white peer-valid:px-2"
+                >
+                  Tell us about your project
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-brand-900 text-white px-8 py-5 rounded-xl font-bold text-lg hover:bg-brand-800 transition-all duration-300 shadow-lg hover:shadow-2xl disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center space-x-3 group/btn"
+              >
+                {loading ? (
+                  <div className="flex items-center space-x-2">
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span>Processing...</span>
+                  </div>
+                ) : (
+                  <>
+                    <span>Submit Inquiry</span>
+                    <Send className="h-5 w-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                  </>
+                )}
+              </button>
+            </form>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="h-full min-h-[350px] sm:min-h-[500px] lg:min-h-full rounded-3xl overflow-hidden shadow-soft border border-black/5 relative"
+          >
+            <iframe
+              src="https://maps.google.com/maps?q=Asian+Sun+City,+Kondapur,+Hyderabad,+Telangana&t=m&z=15&output=embed&iwloc=near"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              title="KVR Constructions Location"
+              className="grayscale hover:grayscale-0 transition-all duration-700 w-full h-full"
+            />
+          </motion.div>
         </div>
-      </section>
-
-      <a
-        href="https://wa.me/15551234567"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300 hover:scale-110 z-50 group"
-      >
-        <svg
-          className="h-8 w-8"
-          fill="currentColor"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-        </svg>
-        <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900 text-white px-3 py-1 rounded text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-          Chat on WhatsApp
-        </span>
-      </a>
+      </SectionWrapper>
     </div>
   );
 };

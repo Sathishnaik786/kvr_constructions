@@ -16,54 +16,58 @@ const ProjectCard = ({ project, index, onClick }: ProjectCardProps) => {
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
       onClick={onClick}
-      className={`relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2 border border-black/5 ${onClick ? 'cursor-pointer' : ''}`}
+      className={`bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,30,60,0.2)] transition-all duration-500 group hover:-translate-y-3 border border-gray-100 flex flex-col h-full ${onClick ? 'cursor-pointer' : ''}`}
     >
-      <img
-        src={project.image_url || 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg'}
-        alt={project.title}
-        loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-[0.22,1,0.36,1]"
-      />
-      
-      {/* Default Subtle Gradient to ensure badges remain visible */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent z-10" />
+      {/* Upper Image Block */}
+      <div className="relative w-full aspect-video overflow-hidden flex-shrink-0">
+        <img
+          src={project.image_url || 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg'}
+          alt={project.title}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+        />
+        
+        {/* Subtle Gradient to ensure badges aren't lost on white images */}
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/40 to-transparent z-10" />
 
-      {/* Hover Dark Overlay */}
-      <div className="absolute inset-0 bg-brand-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 flex flex-col justify-end p-8" />
-
-      {/* Badges - Always Visible at Top */}
-      <div className="absolute top-4 right-4 z-30 flex space-x-2">
-        <span
-          className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md backdrop-blur-md ${
-            project.status === 'completed'
-              ? 'bg-green-500/90 text-white'
-              : 'bg-accent-500/90 text-white'
-          }`}
-        >
-          {project.status === 'completed' ? 'Completed' : 'Ongoing'}
-        </span>
+        {/* Badges - Always Visible at Top */}
+        <div className="absolute top-4 right-4 z-20 flex space-x-2">
+          <span
+            className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md backdrop-blur-md ${
+              project.status === 'completed'
+                ? 'bg-green-500/90 text-white'
+                : 'bg-accent-500/90 text-white'
+            }`}
+          >
+            {project.status === 'completed' ? 'Completed' : 'Current'}
+          </span>
+        </div>
       </div>
-
-      {/* Hover Content */}
-      <div className="absolute inset-x-8 bottom-8 z-30 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-75">
-        <h3 className="text-2xl font-bold text-white mb-2 leading-tight">
+      
+      {/* Lower Static Content Block */}
+      <div className="p-5 flex-1 flex flex-col bg-white">
+        <h3 className="text-lg md:text-xl font-bold text-brand-900 mb-3 leading-tight group-hover:text-accent-600 transition-colors">
           {project.title}
         </h3>
         
-        <div className="flex items-center space-x-4 text-sm text-gray-300 mb-4">
-          <div className="flex items-center space-x-1">
-            <MapPin className="h-4 w-4 text-accent-500" />
-            <span className="font-medium">{project.location}</span>
+        <div className="flex flex-col space-y-2 text-xs md:text-sm text-gray-500 mb-5 flex-1">
+          <div className="flex items-center space-x-2.5">
+            <div className="bg-brand-50 p-1.5 rounded-md text-accent-500">
+              <MapPin className="h-3.5 w-3.5" />
+            </div>
+            <span className="font-medium text-gray-600 line-clamp-1">{project.location}</span>
           </div>
-          <div className="flex items-center space-x-1">
-            <Calendar className="h-4 w-4 text-accent-500" />
-            <span className="font-medium">{new Date(project.created_at).toLocaleDateString()}</span>
+          <div className="flex items-center space-x-2.5">
+            <div className="bg-brand-50 p-1.5 rounded-md text-accent-500">
+              <Calendar className="h-3.5 w-3.5" />
+            </div>
+            <span className="font-medium text-gray-600">Built {new Date(project.created_at).toLocaleDateString()}</span>
           </div>
         </div>
         
-        <div className="inline-flex items-center space-x-2 text-accent-500 font-bold uppercase tracking-wide text-sm group/btn">
+        <div className="inline-flex items-center space-x-2 text-brand-900 font-bold uppercase tracking-wider text-[11px] md:text-xs mt-auto group-hover:text-accent-600 transition-colors pt-4 border-t border-gray-100">
           <span>View Details</span>
-          <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+          <ArrowRight className="h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
         </div>
       </div>
     </motion.div>

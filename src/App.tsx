@@ -2,7 +2,6 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/Footer';
 import AppRoutes from './routes/AppRoutes';
-import StickyCTA from './components/StickyCTA';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollToTopBtn from './components/ScrollToTopBtn';
 
@@ -16,7 +15,6 @@ function App() {
           <AppRoutes />
         </main>
         <Footer />
-        <StickyCTA />
         <ScrollToTopBtn />
       </div>
     </Router>

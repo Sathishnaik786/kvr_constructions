@@ -23,7 +23,7 @@ const servicesMenu: MegaMenuItem[] = [
 
 const projectsMenu: MegaMenuItem[] = [
   { label: 'Completed Projects', description: 'Browse our finished masterpieces', href: '/projects', icon: ListChecks },
-  { label: 'Ongoing Projects', description: 'See what we are building right now', href: '/projects', icon: HardHat },
+  { label: 'Current Projects', description: 'See what we are building right now', href: '/projects', icon: HardHat },
   { label: 'Featured Projects', description: 'Our award-winning signature builds', href: '/projects', icon: Star },
 ];
 

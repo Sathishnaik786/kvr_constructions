@@ -8,6 +8,7 @@ import SectionWrapper from '../components/SectionWrapper';
 import Container from '../components/Container';
 import Hero from '../components/hero/Hero';
 import { supabase, Project } from '../lib/supabase';
+import { dummyProjects } from '../data/projectsData';
 
 const Home = () => {
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>([]);
@@ -26,8 +27,9 @@ const Home = () => {
         .order('created_at', { ascending: false })
         .limit(3);
 
-      if (error) throw error;
-      setFeaturedProjects(data || []);
+      const remoteData = error || !data ? [] : data;
+      // Use dummy projects if remote is empty to ensure a rich UI
+      setFeaturedProjects(remoteData.length > 0 ? remoteData : dummyProjects.slice(0, 3));
     } catch (error) {
       console.error('Error fetching projects:', error);
     } finally {
@@ -38,7 +40,7 @@ const Home = () => {
   const services = [
     { icon: Building, title: 'Residential Construction', description: 'Expert construction services for your dream home.', image: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg' },
     { icon: Briefcase, title: 'Commercial Projects', description: 'Professional commercial solutions meeting strict deadlines.', image: 'https://images.pexels.com/photos/1463917/pexels-photo-1463917.jpeg' },
-    { icon: Wrench, title: 'Renovation & Remodeling', description: 'Transform existing spaces with our comprehensive renovations.', image: 'https://images.pexels.com/photos/224471/pexels-photo-224471.jpeg' },
+    { icon: Wrench, title: 'Renovation & Remodeling', description: 'Transform existing spaces with our comprehensive renovations.', image: 'https://www.planradar.com/wp-content/uploads/2020/01/remodeling-app.png' },
     { icon: Award, title: 'Project Management', description: 'Oversight ensuring quality, safety, and timely delivery.', image: 'https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg' },
   ];
 
@@ -64,7 +66,7 @@ const Home = () => {
       {/* SERVICES SECTION (MITHRA INSPIRED) */}
       <SectionWrapper bgWhite={false}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
+
           {/* LEFT PANEL */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -74,7 +76,7 @@ const Home = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-accent-500/20 to-transparent z-0 group-hover:scale-110 transition-transform duration-700" />
             <div className="absolute top-0 right-0 w-64 h-64 bg-accent-500/10 rounded-bl-full -z-10 blur-2xl" />
-            
+
             <div className="relative z-10">
               <div className="inline-flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full mb-6 md:mb-8 border border-white/20">
                 <span className="text-xs font-bold text-accent-500 tracking-wider uppercase">Our Expertise</span>
@@ -170,7 +172,7 @@ const Home = () => {
           <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-1 bg-gradient-to-r from-accent-500/20 via-accent-500 to-accent-500/20 z-0"></div>
 
           {processSteps.map((step, idx) => (
-            <motion.div 
+            <motion.div
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -227,10 +229,10 @@ const Home = () => {
             viewport={{ once: true }}
             className="relative rounded-2xl overflow-hidden shadow-2xl h-[300px] sm:h-[400px] group"
           >
-             <div className="absolute inset-0 w-1/2 bg-[url('https://images.pexels.com/photos/1463917/pexels-photo-1463917.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center border-r-[3px] border-white z-10" />
-             <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/323774/pexels-photo-323774.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center" />
-             <div className="absolute top-2 sm:top-4 left-2 sm:left-4 z-20 bg-brand-900/80 backdrop-blur-sm text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm font-semibold">Before</div>
-             <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-20 bg-accent-500/90 backdrop-blur-sm text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm font-semibold">After</div>
+            <div className="absolute inset-0 w-1/2 bg-[url('https://images.pexels.com/photos/1463917/pexels-photo-1463917.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center border-r-[3px] border-white z-10" />
+            <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/323774/pexels-photo-323774.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center" />
+            <div className="absolute top-2 sm:top-4 left-2 sm:left-4 z-20 bg-brand-900/80 backdrop-blur-sm text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm font-semibold">Before</div>
+            <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-20 bg-accent-500/90 backdrop-blur-sm text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm font-semibold">After</div>
           </motion.div>
         </div>
       </SectionWrapper>
@@ -309,7 +311,7 @@ const Home = () => {
       <section className="relative py-20 md:py-32 bg-brand-900 overflow-hidden">
         <div className="absolute inset-0 opacity-20 bg-[url('https://images.pexels.com/photos/224471/pexels-photo-224471.jpeg?auto=compress&cs=tinysrgb&w=1600')] bg-cover bg-center mix-blend-overlay" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/90 to-transparent" />
-        
+
         <Container className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

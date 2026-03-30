@@ -14,10 +14,11 @@ export interface Project {
   title: string;
   description: string;
   image_url: string;
-  status: 'completed' | 'ongoing';
+  status: string;
+  category?: string;
   location: string;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
 }
 
 export interface Lead {

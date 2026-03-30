@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle, Clock, Globe, ArrowRight, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { XIcon } from '../components/icons/XIcon';
 import { supabase } from '../lib/supabase';
-import SectionWrapper from '../components/SectionWrapper';
 import PageHero from '../components/hero/PageHero';
+import Container from '../components/Container';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -14,7 +15,6 @@ const Contact = () => {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -26,7 +26,6 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
     setSuccess(false);
 
     try {
@@ -45,229 +44,256 @@ const Contact = () => {
       setTimeout(() => setSuccess(false), 5000);
     } catch (err) {
       console.error('Error submitting form:', err);
-      setError('Failed to submit form. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  const contactInfo = [
-    {
-      icon: MapPin,
-      title: 'Headquarters',
-      details: 'Unit No:709, 7th Floor, Asian Sun City, B Block Forest Dept.Colony, Kondapur, Near AMB Mall Hyderabad, Telangana, 500084, India',
-    },
+  const contactMethods = [
     {
       icon: Phone,
-      title: 'Direct Line',
-      details: '+1 (800) 555-BUILD',
+      label: 'Call Us Directly',
+      value: '+91 8098364726',
+      subValue: 'Mon-Sat, 9AM - 7PM',
+      href: 'tel:+918098364726',
+      color: 'bg-blue-500'
     },
     {
       icon: Mail,
-      title: 'Email Us',
-      details: 'projects@kvrconstructions.com',
+      label: 'Email Inquiry',
+      value: 'info@kvrconstructions.com',
+      subValue: 'Response within 24hrs',
+      href: 'mailto:[EMAIL_ADDRESS]',
+      color: 'bg-purple-500'
     },
-  ];
-
-  const projectTypes = [
-    'Residential Construction',
-    'Commercial Construction',
-    'High-end Renovation',
-    'Custom Luxury Home',
-    'Architectural Consultation',
+    {
+      icon: MapPin,
+      label: 'Visit Office',
+      value: 'Kondapur, Hyderabad',
+      subValue: 'Asian Sun City, Unit 709',
+      href: '#map',
+      color: 'bg-emerald-500'
+    }
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <PageHero
-        title="Let's Build Together"
-        subtitle="We are ready to bring your vision to life. Reach out to our expert team to discuss your next big venture."
+        title="Get In Touch"
+        subtitle="Your vision deserves the precision of KVR. Let's start the conversation about your next landmark project."
         backgroundImage="https://images.pexels.com/photos/323772/pexels-photo-323772.jpeg"
       />
 
-      <SectionWrapper bgWhite={false}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
-          {contactInfo.map((info, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="bg-white p-10 rounded-2xl shadow-soft hover:shadow-2xl transition-all duration-300 group border border-black/5"
-            >
-              <div className="inline-flex p-4 bg-accent-500/10 rounded-xl mb-6 group-hover:bg-accent-500 transition-colors duration-300">
-                <info.icon className="h-8 w-8 text-accent-600 group-hover:text-white transition-colors duration-300" />
-              </div>
-              <h3 className="text-xl font-bold text-brand-900 mb-3">{info.title}</h3>
-              <p className="text-gray-600 font-medium">{info.details}</p>
-            </motion.div>
-          ))}
-        </div>
+      <Container className="relative -mt-24 z-20 pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-start relative">
-          {/* Ambient Glow for Glassmorphism */}
-          <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl -z-10 transform -translate-y-1/2" />
-          
+          {/* Left Column: Info Card */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="bg-white/60 backdrop-blur-xl p-6 sm:p-8 md:p-14 rounded-3xl shadow-xl border border-white/50 relative overflow-hidden"
+            className="lg:col-span-5 bg-brand-900 rounded-[40px] p-8 md:p-12 text-white overflow-hidden relative group"
           >
-            {/* Form Background Accent */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-accent-500/10 rounded-bl-full -z-10 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-accent-500/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2" />
 
-            <div className="flex items-center space-x-3 sm:space-x-4 mb-8 sm:mb-10">
-              <div className="p-2 sm:p-3 bg-white/80 rounded-lg shadow-sm">
-                <MessageSquare className="h-6 w-6 sm:h-8 sm:w-8 text-brand-900" />
+            <div className="relative z-10">
+              <h2 className="text-3xl md:text-4xl font-bold mb-8 tracking-tight">Contact Information</h2>
+              <p className="text-gray-400 text-lg mb-12 leading-relaxed">
+                Ready to take the next step? Connect with our experts and discover why KVR is the trusted name in premium construction.
+              </p>
+
+              <div className="space-y-8 mb-16">
+                {contactMethods.map((method, idx) => (
+                  <motion.a
+                    key={idx}
+                    href={method.href}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1 }}
+                    className="flex items-start space-x-5 group/item"
+                  >
+                    <div className={`p-4 rounded-2xl ${method.color} bg-opacity-10 text-white group-hover/item:scale-110 transition-transform duration-300`}>
+                      <method.icon className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-accent-500 uppercase tracking-widest mb-1">{method.label}</p>
+                      <p className="text-xl font-bold mb-0.5">{method.value}</p>
+                      <p className="text-sm text-gray-500 font-medium">{method.subValue}</p>
+                    </div>
+                  </motion.a>
+                ))}
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-900 tracking-tight">Send a Request</h2>
+
+              <div className="pt-10 border-t border-white/10">
+                <p className="text-sm font-bold uppercase tracking-widest text-gray-500 mb-6">Follow Our Progress</p>
+                <div className="flex items-center space-x-4">
+                  {[Facebook, XIcon, Instagram, Linkedin].map((Icon, i) => (
+                    <motion.a
+                      key={i}
+                      href="#"
+                      whileHover={{ scale: 1.2, backgroundColor: '#f59e0b' }}
+                      className="p-3 bg-white/5 rounded-xl text-white transition-colors"
+                    >
+                      <Icon className="w-5 h-5" />
+                    </motion.a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Interactive Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-7 bg-white rounded-[40px] shadow-2xl p-8 md:p-14 border border-gray-100 flex flex-col justify-center"
+          >
+            <div className="mb-10">
+              <h2 className="text-3xl md:text-4xl font-bold text-brand-900 mb-4 tracking-tight">Project Inquiry</h2>
+              <p className="text-gray-500 font-medium">Fill out the form below and our team will get back to you with a personalized consultation.</p>
             </div>
 
-            {success && (
+            {success ? (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="mb-8 p-6 bg-green-50/50 border border-green-200 rounded-xl flex items-center space-x-4 text-green-800 shadow-sm"
+                className="flex-1 flex flex-col items-center justify-center text-center py-12"
               >
-                <div className="p-2 bg-green-100 rounded-full shrink-0">
-                  <CheckCircle className="h-6 w-6 text-green-600" />
+                <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-8">
+                  <CheckCircle className="w-12 h-12 text-green-600" />
                 </div>
-                <div>
-                  <h4 className="font-bold text-green-900">Request Sent Successfully!</h4>
-                  <p className="text-sm">Our team will get back to you within 24 hours.</p>
-                </div>
+                <h3 className="text-3xl font-bold text-brand-900 mb-4 tracking-tight">Message Received!</h3>
+                <p className="text-gray-500 text-lg max-w-sm mx-auto mb-10">Thank you for reaching out. We've received your inquiry and will contact you shortly.</p>
+                <button
+                  onClick={() => setSuccess(false)}
+                  className="bg-brand-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-accent-600 transition-colors shadow-lg"
+                >
+                  Send Another Message
+                </button>
               </motion.div>
-            )}
-
-            {error && (
-              <div className="mb-8 p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 flex items-center shadow-sm">
-                <span>{error}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Floating Label Input Group */}
-              <div className="relative group">
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 placeholder-transparent focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
-                  placeholder="Your Name"
-                />
-                <label 
-                  htmlFor="name" 
-                  className="absolute left-5 top-4 text-gray-500 text-base font-medium transition-all duration-300 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-accent-600 peer-valid:-top-2.5 peer-valid:text-xs peer-valid:bg-white peer-valid:px-2"
-                >
-                  Your Full Name
-                </label>
-              </div>
-
-              <div className="relative group">
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  required
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 placeholder-transparent focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
-                  placeholder="Phone Number"
-                />
-                <label 
-                  htmlFor="phone" 
-                  className="absolute left-5 top-4 text-gray-500 text-base font-medium transition-all duration-300 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-accent-600 peer-valid:-top-2.5 peer-valid:text-xs peer-valid:bg-white peer-valid:px-2"
-                >
-                  Phone Number
-                </label>
-              </div>
-
-              <div className="relative group">
-                <select
-                  id="project_type"
-                  name="project_type"
-                  value={formData.project_type}
-                  onChange={handleChange}
-                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 appearance-none focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
-                >
-                  <option value="" disabled className="text-gray-400">Select Project Type</option>
-                  {projectTypes.map((type) => (
-                    <option key={type} value={type} className="text-gray-800">
-                      {type}
-                    </option>
-                  ))}
-                </select>
-                {/* Custom arrow for select */}
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-gray-500">
-                  <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                </div>
-              </div>
-
-              <div className="relative group">
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-accent-500 text-brand-900 outline-none transition-all duration-300 placeholder-transparent resize-none focus:shadow-[0_0_15px_rgba(245,158,11,0.1)]"
-                  placeholder="Tell us about your project..."
-                />
-                <label 
-                  htmlFor="message" 
-                  className="absolute left-5 top-4 text-gray-500 text-base font-medium transition-all duration-300 peer-placeholder-shown:text-base peer-placeholder-shown:top-4 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-accent-600 peer-valid:-top-2.5 peer-valid:text-xs peer-valid:bg-white peer-valid:px-2"
-                >
-                  Tell us about your project
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-brand-900 text-white px-8 py-5 rounded-xl font-bold text-lg hover:bg-brand-800 transition-all duration-300 shadow-lg hover:shadow-2xl disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center space-x-3 group/btn"
-              >
-                {loading ? (
-                  <div className="flex items-center space-x-2">
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>Processing...</span>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Your Name</label>
+                    <input
+                      required
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Jane Doe"
+                      className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent focus:border-accent-500 rounded-2xl outline-none transition-all duration-300 font-medium text-brand-900"
+                    />
                   </div>
-                ) : (
-                  <>
-                    <span>Submit Inquiry</span>
-                    <Send className="h-5 w-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-                  </>
-                )}
-              </button>
-            </form>
-          </motion.div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Phone Number</label>
+                    <input
+                      required
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+91 00000-00000"
+                      className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent focus:border-accent-500 rounded-2xl outline-none transition-all duration-300 font-medium text-brand-900"
+                    />
+                  </div>
+                </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="h-full min-h-[350px] sm:min-h-[500px] lg:min-h-full rounded-3xl overflow-hidden shadow-soft border border-black/5 relative"
-          >
-            <iframe
-              src="https://maps.google.com/maps?q=Asian+Sun+City,+Kondapur,+Hyderabad,+Telangana&t=m&z=15&output=embed&iwloc=near"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              title="KVR Constructions Location"
-              className="grayscale hover:grayscale-0 transition-all duration-700 w-full h-full"
-            />
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Project Interest</label>
+                  <select
+                    name="project_type"
+                    value={formData.project_type}
+                    onChange={handleChange}
+                    className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent focus:border-accent-500 rounded-2xl outline-none transition-all duration-300 font-medium text-brand-900 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20stroke%3D%22%236B7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20d%3D%22m1%201%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem_0.75rem] bg-[right_1.5rem_center] bg-no-repeat"
+                  >
+                    <option value="">Select Project Type</option>
+                    <option value="Residential">Residential Construction</option>
+                    <option value="Commercial">Commercial Development</option>
+                    <option value="Industrial">Industrial Project</option>
+                    <option value="Renovation">Renovation & Remodeling</option>
+                  </select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Message</label>
+                  <textarea
+                    required
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={4}
+                    placeholder="Tell us about your requirements..."
+                    className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent focus:border-accent-500 rounded-2xl outline-none transition-all duration-300 font-medium text-brand-900 resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-brand-900 text-white py-5 rounded-2xl font-bold text-lg hover:bg-accent-600 transition-all duration-500 shadow-xl hover:shadow-glow flex items-center justify-center space-x-3 group active:scale-95 disabled:opacity-70"
+                >
+                  {loading ? (
+                    <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    <>
+                      <span>Start Your Journey</span>
+                      <ArrowRight className="w-6 h-6 group-hover:translate-x-1.5 transition-transform" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
           </motion.div>
         </div>
-      </SectionWrapper>
+      </Container>
+
+      {/* Map Section */}
+      <section id="map" className="pb-24">
+        <Container>
+          <div className="bg-gray-50 rounded-[40px] overflow-hidden p-4 md:p-8 border border-gray-100">
+            <div className="h-[400px] md:h-[600px] rounded-[32px] overflow-hidden shadow-inner border border-gray-100 transition-all duration-1000">
+              <iframe
+                src="https://maps.google.com/maps?q=Asian+Sun+City,+Kondapur,+Hyderabad,+Telangana&t=m&z=15&output=embed&iwloc=near"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                title="KVR Constructions Headquarters"
+                className="w-full h-full"
+              />
+            </div>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+              <div className="flex items-start space-x-4">
+                <Clock className="w-6 h-6 text-accent-500 mt-1" />
+                <div>
+                  <h4 className="font-bold text-brand-900">Office Hours</h4>
+                  <p className="text-gray-500 text-sm">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                  <p className="text-gray-500 text-sm font-bold">Sunday Closed</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <Globe className="w-6 h-6 text-accent-500 mt-1" />
+                <div>
+                  <h4 className="font-bold text-brand-900">Digital Presence</h4>
+                  <p className="text-gray-500 text-sm italic">kvrconstructions.com</p>
+                  <p className="text-gray-500 text-sm">@kvrconstructions</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <MapPin className="w-6 h-6 text-accent-500 mt-1" />
+                <div>
+                  <h4 className="font-bold text-brand-900">Strategic Location</h4>
+                  <p className="text-gray-500 text-sm">Hyderabad Financial Hub</p>
+                  <p className="text-gray-500 text-sm">Kondapur Prime Sector</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
     </div>
   );
 };

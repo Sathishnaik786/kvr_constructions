@@ -1,4 +1,5 @@
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, ArrowRight, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin, ArrowRight, Youtube } from 'lucide-react';
+import { XIcon } from './icons/XIcon';
 import { Link } from 'react-router-dom';
 import Container from './Container';
 
@@ -30,7 +31,7 @@ const Footer = () => {
                 { Icon: Instagram, href: 'https://www.instagram.com' },
                 { Icon: Facebook, href: 'https://www.facebook.com' },
                 { Icon: Linkedin, href: 'https://www.linkedin.com' },
-                { Icon: Twitter, href: 'https://twitter.com' },
+                { Icon: XIcon, href: 'https://twitter.com' },
                 { Icon: Youtube, href: 'https://www.youtube.com' }
               ].map(({ Icon, href }, idx) => (
                 <a
@@ -38,7 +39,7 @@ const Footer = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/5 p-3 rounded-full text-gray-300 hover:bg-accent-500 hover:text-white hover:scale-110 hover:shadow-glow transition-all duration-300"
+                  className="bg-white/5 p-3 rounded-full text-gray-300 hover:bg-white hover:text-black hover:scale-110 hover:shadow-glow transition-all duration-300"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
